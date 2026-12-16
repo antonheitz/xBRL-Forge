@@ -93,12 +93,13 @@ class XbrlProducer(BaseProducer):
                     f"{{{applicable_namespace}}}{tag.name}",
                     {
                         "contextRef": tag.context_id,
-                        "unitRef": tag.attributes.unit_ref,
-                        "decimals": str(tag.attributes.decimals)
+                        "unitRef": tag.attributes.unit_ref
                     }
                 )
                 if tag.attributes.nil:
                     new_element.attrib[f"{{{XSI_NAMESPACE}}}nil"] = "true"
+                else:
+                    new_element.attrib["decimals"] = str(tag.attributes.decimals)
                 tmp_element: etree._Element = etree.Element("tmp")
                 cls._rec_render_content(content_item, tmp_element)
                 value = float(tmp_element.text) * (10**tag.attributes.scale)
