@@ -138,10 +138,10 @@ class HtmlProducer(BaseProducer):
                 new_element.attrib["format"] = tag.attributes.format.to_prefixed_name(cls.content_document.namespaces)
             if tag.attributes.nil:
                 new_element.attrib[f"{{{XSI_NAMESPACE}}}nil"] = "true"
+            else:
+                new_element.attrib["decimals"] = str(tag.attributes.decimals)
             if tag.attributes.scale:
                 new_element.attrib["scale"] = str(tag.attributes.scale)
-            if tag.attributes.decimals:
-                new_element.attrib["decimals"] = str(tag.attributes.decimals)
         # otherwise it must be a non-numeric tag
         else:
             # if its not an enum, it can be tagged inline
